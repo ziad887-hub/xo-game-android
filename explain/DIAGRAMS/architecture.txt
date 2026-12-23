@@ -1,0 +1,213 @@
+# Architecture Diagrams
+
+## Component Dependency Graph (Text)
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                         ANDROID APP                                  │
+├─────────────────────────────────────────────────────────────────────┤
+│                                                                      │
+│  ┌─────────────────────┐                                            │
+│  │    MainActivity.java  │  (UI Controller)                         │
+│  │  ┌─────────────────┐  │                                            │
+│  │  │ cellButtons[3][3]│  │  Button[][]                             │
+│  │  │ statusText      │  │  TextView                               │
+│  │  │ modeSpinner     │  │  Spinner                                │
+│  │  │ game            │──┼──► Game (model)                         │
+│  │  └─────────────────┘  │                                            │
+│  └──────────┬───────────┘                                            │
+│             │                                                        │
+│             │ calls game.makeMove(),                                 │
+│             │ game.makeAutomaticMoveIfNeeded(),                     │
+│             │ game.getBoard(), game.getStatus()                     │
+│             ▼                                                        │
+│  ┌─────────────────────┐                                            │
+│  │      Game.java       │  (Game Controller)                        │
+│  │  ┌─────────────────┐  │                                            │
+│  │  │ board           │──┼──► Board                                │
+│  │  │ playerX         │──┼──► Player (HumanPlayer)                 │
+│  │  │ playerO         │──┼──► Player (HumanPlayer/ComputerPlayer)  │
+│  │  │ currentPlayer   │  │                                            │
+│  │  │ status          │  │                                            │
+│  │  └─────────────────┘  │                                            │
+│  └──────────┬───────────┘                                            │
+│             │                                                        │
+│             ▼                                                        │
+│  ┌─────────────────────┐         ┌─────────────────────┐            │
+│  │      Board.java      │         │   ComputerPlayer.java │         │
+│  │  ┌─────────────────┐  │         │  ┌─────────────────┐  │         │
+│  │  │ cells[3][3]     │  │         │  │ random          │  │         │
+│  │  │ SIZE = 3        │  │         │  │ chooseMove()    │  │         │
+│  │  │ getWinningLine()│  │         │  └─────────────────┘  │         │
+│  │  │ isFull()        │  │         └─────────────────────┘            │
+│  │  │ placeMark()     │  │                                            │
+│  │  └─────────────────┘  │                                            │
+│  └──────────────────────┘                                            │
+│                                                                      │
+│  ┌─────────────────────┐                                            │
+│  │      Mark.java       │  (enum: X, O, EMPTY)                      │
+│  │  symbol()           │                                            │
+│  │  other()            │                                            │
+│  └─────────────────────┘                                            │
+│                                                                      │
+│  ┌─────────────────────┐                                            │
+│  │      Move.java       │  (immutable value object)                 │
+│  │  row, col           │                                            │
+│  └─────────────────────┘                                            │
+│                                                                      │
+│  ┌─────────────────────┐                                            │
+│  │   GameStatus.java    │  (enum: IN_PROGRESS, X_WON, O_WON, DRAW)  │
+│  │  isGameOver()       │                                            │
+│  └─────────────────────┘                                            │
+│                                                                      │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+## Data Flow (Text)
+
+```
+USER CLICK
+    │
+    ▼
+MainActivity.handleCellClick(row, col)
+    │
+    ├──► game.isGameOver() ? RETURN : continue
+    │
+    ├──► game.getCurrentPlayer().isAutomatic() ? RETURN : continue
+    │
+    ▼
+game.makeMove(row, col)
+    │
+    ├──► new Move(row, col)
+    │
+    ├──► board.placeMark(move, currentPlayer.getMark())
+    │       │
+    │       ├──► isCellEmpty() ? cells[row][col] = mark : return false
+    │       │
+    │       ▼
+    │       (returns true if placed)
+    │
+    ├──► updateStatusAfterMove()
+    │       ├──► board.getWinningMark() → X_WON / O_WON
+    │       ├──► board.isFull() → DRAW
+    │       └──► else IN_PROGRESS
+    │
+    ├──► switchTurn() (if not game over)
+    │
+    ▼
+returns true
+    │
+    ▼
+MainActivity.refreshBoard() ──► board.getMark(r,c) for each cell
+    │                           board.getWinningLine() for win highlight
+    │
+    └──► button.setText(mark.symbol())
+    │
+    └──► button.setEnabled(...)
+    │
+    └──► button.setTextColor(x_color/o_color)
+    │
+    └──► button.setBackgroundResource(bg_cell_win/bg_cell)
+    │
+    ▼
+MainActivity.updateStatus() ──► game.getStatusMessage()
+    │                           game.getStatus()
+    │
+    └──► statusText.setText(message)
+    │
+    └──► statusText.setTextColor(...)
+    │
+    ▼
+If computer's turn: statusText.post(maybeRunAutomaticMove)
+    │
+    ▼
+maybeRunAutomaticMove() ──► game.makeAutomaticMoveIfNeeded()
+    │                           │
+    │                           ├──► computerPlayer.chooseMove(board)
+    │                           │       │
+    │                           │       └──► returns random Move
+    │                           │
+    │                           ├──► board.placeMark(move, mark)
+    │                           │
+    │                           ├──► updateStatusAfterMove()
+    │                           │
+    │                           ├──► switchTurn()
+    │                           │
+    │                           ▼
+    │                           returns Move
+    │
+    ▼
+refreshBoard() + updateStatus() (again)
+```
+
+## Class Hierarchy
+
+```
+Player (interface)
+    │
+    ├── HumanPlayer (isAutomatic = false)
+    │
+    └── ComputerPlayer (isAutomatic = true, chooseMove(Board) → Move)
+
+Game
+    ├── Board (composition)
+    ├── Player playerX (composition)
+    ├── Player playerO (composition)
+    └── GameStatus (enum)
+
+Mark (enum: X, O, EMPTY)
+    └── symbol() → "X" | "O" | ""
+    └── other() → opposite Mark
+
+Move (final class)
+    └── row, col (immutable)
+
+GameStatus (enum: IN_PROGRESS, X_WON, O_WON, DRAW)
+    └── isGameOver() → boolean
+```
+
+## Sequence: New Game → Human Move → Computer Move
+
+```
+┌─────────────┐    startNewGame()    ┌──────────┐
+│ MainActivity│ ────────────────────► │   Game   │
+└─────────────┘  creates HumanPlayer │          │
+                 & ComputerPlayer    │ X starts │
+                      │              └──────────┘
+                      │                   │
+                      │ refreshBoard()    │
+                      ◄───────────────────┤
+                      │                   │
+                      │ updateStatus()    │
+                      ◄───────────────────┤
+                      │                   │
+──────────────────────┼───────────────────┤
+   USER CLICKS        │                   │
+    (0,0)             │                   │
+                      │                   │
+                      │ handleCellClick(0,0)│
+                      ▼                   │
+              game.makeMove(0,0)         │
+                      │                   │
+                      │ placeMark()       │
+                      ├──────────────────►│
+                      │                   │ (Board)
+                      ◄───────────────────┤
+                      │                   │
+                      │ updateStatus()    │
+                      ◄───────────────────┤
+                      │                   │
+──────────────────────┼───────────────────┤
+   COMPUTER'S TURN    │                   │
+                      │ makeAutomaticMoveIfNeeded()
+                      ▼                   │
+              computerPlayer.chooseMove() │
+                      │                   │
+                      ◄───────────────────┤
+                      │ placeMark()       │
+                      ├──────────────────►│
+                      │                   │ (Board)
+                      ◄───────────────────┤
+                      │                   │
+                      ▼                   ▼
+              refreshBoard() + updateStatus()

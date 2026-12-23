@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">XO Game</string>
+    <string name="title_xo">Tic-Tac-Toe (XO)</string>
+    <string name="new_game">New Game</string>
+    <string name="mode_label">Mode:</string>
+    <string name="mode_two_players">2 Players</string>
+    <string name="mode_vs_computer">Vs Computer (O)</string>
+    <string name="status_x_turn">Player X\'s turn (X)</string>
+</resources>

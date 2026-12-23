@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/bg_screen"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/title_xo"
+        android:textColor="@color/button_accent"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:paddingTop="8dp"
+        android:paddingBottom="4dp" />
+
+    <TextView
+        android:id="@+id/subtitleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Play smart. Win fast."
+        android:textColor="#666666"
+        android:textSize="14sp"
+        android:paddingBottom="12dp" />
+
+    <TextView
+        android:id="@+id/statusText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/status_x_turn"
+        android:textColor="@color/status_text"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        android:padding="10dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_board_card" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="10dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_board_card">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/mode_label"
+            android:textSize="16sp"
+            android:textColor="@color/status_text"
+            android:paddingEnd="8dp"
+            android:paddingRight="8dp" />
+
+        <Spinner
+            android:id="@+id/modeSpinner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/newGameButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/new_game"
+            android:textAllCaps="false"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:background="@drawable/bg_board_card">
+
+        <GridLayout
+            android:id="@+id/boardGrid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:rowCount="3"
+            android:columnCount="3"
+            android:alignmentMode="alignMargins"
+            android:useDefaultMargins="true">
+
+            <Button android:id="@+id/cell00" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 1 Column 1" />
+            <Button android:id="@+id/cell01" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 1 Column 2" />
+            <Button android:id="@+id/cell02" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 1 Column 3" />
+
+            <Button android:id="@+id/cell10" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 2 Column 1" />
+            <Button android:id="@+id/cell11" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 2 Column 2" />
+            <Button android:id="@+id/cell12" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 2 Column 3" />
+
+            <Button android:id="@+id/cell20" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 3 Column 1" />
+            <Button android:id="@+id/cell21" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 3 Column 2" />
+            <Button android:id="@+id/cell22" android:layout_width="0dp" android:layout_height="0dp" android:layout_rowWeight="1" android:layout_columnWeight="1" android:layout_gravity="fill" android:layout_margin="6dp" android:background="@drawable/bg_cell" android:backgroundTint="@null" android:textSize="44sp" android:textStyle="bold" android:textColor="@color/x_color" android:contentDescription="Row 3 Column 3" />
+
+        </GridLayout>
+    </LinearLayout>
+
+</LinearLayout>

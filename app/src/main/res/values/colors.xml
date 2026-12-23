@@ -1,0 +1,22 @@
+<resources>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="bg_top">#FFF3F0FF</color>
+    <color name="bg_bottom">#FFE8F7FF</color>
+    <color name="board_bg">#FFFFFFFF</color>
+    <color name="card_bg">#FFFFFFFF</color>
+
+    <color name="x_color">#FF1565C0</color>
+    <color name="o_color">#FFE65100</color>
+    <color name="win_color">#FF2E7D32</color>
+    <color name="draw_color">#FF6A1B9A</color>
+    <color name="status_text">#FF333333</color>
+    <color name="cell_bg">#FFF7F8FC</color>
+    <color name="cell_win_bg">#FFC8E6C9</color>
+    <color name="cell_stroke">#FFD1C4E9</color>
+    <color name="button_accent">#FF5E35B1</color>
+</resources>
